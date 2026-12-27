@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cumpleaños de Yaricsa | Confirmación de Asistencia</title>
+  <!-- Tipografías elegantes y juveniles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@400;500;600&family=Sacramento&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-cream: #f5f0ec;
+      --card-white: rgba(255, 255, 255, 0.92);
+      --text-dark: #3a3235;
+      --text-muted: #6c6166;
+      --coral-pink: #d95d7a;
+      --rose-soft: #e98aa3;
+      --cornflower-blue: #6e94d4;
+      --lavender: #8c82c9;
+      --sage-green: #4d7a5e;
+      --mustard-gold: #d9a338;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg-cream);
+      background-image: 
+        radial-gradient(circle at 10% 15%, rgba(233, 138, 163, 0.16) 0%, transparent 40%),
+        radial-gradient(circle at 90% 20%, rgba(110, 148, 212, 0.18) 0%, transparent 42%),
+        radial-gradient(circle at 15% 85%, rgba(217, 163, 56, 0.14) 0%, transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(140, 130, 201, 0.15) 0%, transparent 42%);
+      font-family: 'Montserrat', sans-serif;
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* Decoración de flores en acuarela en las esquinas */
+    .floral-corner {
+      position: fixed;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.92;
+    }
+
+    .floral-top-left {
+      top: -15px;
+      left: -15px;
+      width: 340px;
+      max-width: 55vw;
+    }
+
+    .floral-top-right {
+      top: -10px;
+      right: -15px;
+      width: 330px;
+      max-width: 55vw;
+    }
+
+    .floral-bottom-left {
+      bottom: -15px;
+      left: -15px;
+      width: 340px;
+      max-width: 55vw;
+    }
+
+    .floral-bottom-right {
+      bottom: -15px;
+      right: -15px;
+      width: 320px;
+      max-width: 55vw;
+    }
+
+    /* Contenedor principal fluido */
+    .page-wrapper {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 60px 20px;
+    }
+
+    .invitation-card {
+      width: 100%;
+      max-width: 600px;
+      background: var(--card-white);
+      border-radius: 24px;
+      padding: 50px 38px 46px;
+      text-align: center;
+      box-shadow: 0 18px 50px rgba(58, 50, 53, 0.08);
+      border: 1px solid rgba(217, 93, 122, 0.18);
+      backdrop-filter: blur(6px);
+    }
+
+    .eyebrow {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      font-style: italic;
+      color: var(--text-muted);
+      letter-spacing: 0.8px;
+      margin-bottom: 6px;
+    }
+
+    .main-name {
+      font-family: 'Sacramento', cursive;
+      font-size: 5rem;
+      font-weight: 400;
+      line-height: 1.05;
+      background: linear-gradient(135deg, var(--coral-pink) 0%, #b84b68 55%, var(--lavender) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+      padding: 0 10px;
+    }
+
+    .invitation-phrase {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      font-style: italic;
+      line-height: 1.48;
+      color: var(--text-dark);
+      max-width: 460px;
+      margin: 0 auto 28px;
+    }
+
+    /* Separador floral sutil */
+    .floral-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .floral-divider span.line {
+      height: 1px;
+      width: 70px;
+      background: linear-gradient(90deg, transparent, var(--rose-soft), transparent);
+    }
+
+    .floral-divider span.dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--mustard-gold);
+    }
+
+    /* Bloque de Fecha, Hora y Lugar */
+    .event-info {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 32px;
+    }
+
+    .event-date {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--sage-green);
+    }
+
+    .event-time {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      font-style: italic;
+      color: var(--cornflower-blue);
+    }
+
+    .event-place {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--text-dark);
+      margin-top: 6px;
+    }
+
+    /* Formulario RSVP */
+    .rsvp-section {
+      background: rgba(245, 240, 236, 0.55);
+      border: 1px solid rgba(110, 148, 212, 0.25);
+      border-radius: 18px;
+      padding: 28px 24px;
+    }
+
+    .rsvp-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--coral-pink);
+      margin-bottom: 18px;
+      letter-spacing: 0.5px;
+    }
+
+    .rsvp-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .input-group {
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .input-group label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .input-group input[type="text"],
+    .input-group input[type="tel"] {
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: 10px;
+      border: 1px solid rgba(58, 50, 53, 0.18);
+      background: #ffffff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.98rem;
+      color: var(--text-dark);
+      outline: none;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .input-group input:focus {
+      border-color: var(--coral-pink);
+      box-shadow: 0 0 0 3px rgba(217, 93, 122, 0.15);
+    }
+
+    .attendance-question {
+      text-align: left;
+      margin-top: 4px;
+    }
+
+    .attendance-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .radio-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .radio-pill {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(58, 50, 53, 0.16);
+      background: #ffffff;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      transition: all 0.25s ease;
+    }
+
+    .radio-pill input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .radio-pill.yes:has(input:checked) {
+      background: var(--sage-green);
+      border-color: var(--sage-green);
+      color: #ffffff;
+      box-shadow: 0 5px 14px rgba(77, 122, 94, 0.3);
+    }
+
+    .radio-pill.no:has(input:checked) {
+      background: var(--coral-pink);
+      border-color: var(--coral-pink);
+      color: #ffffff;
+      box-shadow: 0 5px 14px rgba(217, 93, 122, 0.3);
+    }
+
+    .radio-pill:hover {
+      border-color: var(--cornflower-blue);
+    }
+
+    .btn-submit {
+      margin-top: 8px;
+      padding: 14px 28px;
+      border: none;
+      border-radius: 50px;
+      background: linear-gradient(135deg, var(--coral-pink) 0%, var(--lavender) 100%);
+      color: #ffffff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(217, 93, 122, 0.32);
+      transition: transform 0.2s, filter 0.2s;
+    }
+
+    .btn-submit:hover:not(:disabled) {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    .status-message {
+      margin-top: 12px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      padding: 12px;
+      border-radius: 10px;
+      display: none;
+    }
+
+    .status-success {
+      display: block;
+      background: rgba(77, 122, 94, 0.14);
+      border: 1px solid var(--sage-green);
+      color: #2f543d;
+    }
+
+    .status-error {
+      display: block;
+      background: rgba(217, 93, 122, 0.14);
+      border: 1px solid var(--coral-pink);
+      color: #9e314b;
+    }
+
+    @media (max-width: 560px) {
+      .invitation-card {
+        padding: 40px 22px 36px;
+      }
+      .main-name {
+        font-size: 4.1rem;
+      }
+      .invitation-phrase {
+        font-size: 1.32rem;
+      }
+      .event-date {
+        font-size: 1.48rem;
+      }
+      .radio-buttons {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Flores en acuarela: Esquina Superior Izquierda -->
+  <svg class="floral-corner floral-top-left" viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="wcBlur"><feGaussianBlur stdDeviation="2.5"/></filter>
+    </defs>
+    <g filter="url(#wcBlur)">
+      <!-- Hojas verde salvia -->
+      <path d="M10,120 Q60,70 130,90 Q70,130 10,120 Z" fill="#4d7a5e" opacity="0.65"/>
+      <path d="M40,20 Q90,60 110,140 Q50,90 40,20 Z" fill="#5e8f70" opacity="0.6"/>
+      <path d="M100,10 Q150,40 180,85 Q120,65 100,10 Z" fill="#3f664d" opacity="0.55"/>
+      <!-- Flores rosado coral -->
+      <circle cx="85" cy="95" r="28" fill="#d95d7a" opacity="0.72"/>
+      <circle cx="115" cy="80" r="20" fill="#e98aa3" opacity="0.75"/>
+      <circle cx="70" cy="70" r="18" fill="#e86f68" opacity="0.68"/>
+      <!-- Flor azul aciano / lavanda -->
+      <circle cx="165" cy="52" r="24" fill="#6e94d4" opacity="0.7"/>
+      <circle cx="195" cy="38" r="16" fill="#8c82c9" opacity="0.65"/>
+      <!-- Toques mostaza -->
+      <circle cx="135" cy="122" r="12" fill="#d9a338" opacity="0.78"/>
+      <circle cx="48" cy="148" r="14" fill="#e3b659" opacity="0.72"/>
+    </g>
+    <!-- Detalles centrales nítidos -->
+    <circle cx="85" cy="95" r="6" fill="#f7e3a1" opacity="0.9"/>
+    <circle cx="165" cy="52" r="5" fill="#d9e6fa" opacity="0.9"/>
+  </svg>
+
+  <!-- Flores en acuarela: Esquina Superior Derecha -->
+  <svg class="floral-corner floral-top-right" viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg">
+    <g filter="url(#wcBlur)" transform="translate(320, 0) scale(-1, 1)">
+      <path d="M10,130 Q75,65 140,85 Q80,140 10,130 Z" fill="#4d7a5e" opacity="0.6"/>
+      <path d="M60,15 Q105,65 115,150 Q55,100 60,15 Z" fill="#3f664d" opacity="0.58"/>
+      <circle cx="90" cy="90" r="32" fill="#6e94d4" opacity="0.72"/>
+      <circle cx="130" cy="70" r="22" fill="#8c82c9" opacity="0.68"/>
+      <circle cx="65" cy="55" r="18" fill="#d95d7a" opacity="0.7"/>
+      <circle cx="170" cy="45" r="16" fill="#e98aa3" opacity="0.72"/>
+      <circle cx="145" cy="115" r="13" fill="#d9a338" opacity="0.75"/>
+    </g>
+    <circle cx="230" cy="90" r="6" fill="#f5e6b3" opacity="0.9"/>
+  </svg>
+
+  <!-- Flores en acuarela: Esquina Inferior Izquierda -->
+  <svg class="floral-corner floral-bottom-left" viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg">
+    <g filter="url(#wcBlur)" transform="translate(0, 320) scale(1, -1)">
+      <path d="M15,110 Q70,60 135,80 Q75,125 15,110 Z" fill="#4d7a5e" opacity="0.62"/>
+      <path d="M45,25 Q85,75 100,155 Q45,95 45,25 Z" fill="#5e8f70" opacity="0.58"/>
+      <circle cx="92" cy="88" r="30" fill="#6e94d4" opacity="0.72"/>
+      <circle cx="62" cy="60" r="22" fill="#d95d7a" opacity="0.7"/>
+      <circle cx="135" cy="65" r="18" fill="#e86f68" opacity="0.68"/>
+      <circle cx="165" cy="40" r="14" fill="#d9a338" opacity="0.78"/>
+      <circle cx="122" cy="118" r="12" fill="#8c82c9" opacity="0.68"/>
+    </g>
+  </svg>
+
+  <!-- Flores en acuarela: Esquina Inferior Derecha -->
+  <svg class="floral-corner floral-bottom-right" viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg">
+    <g filter="url(#wcBlur)" transform="translate(320, 320) scale(-1, -1)">
+      <path d="M10,120 Q70,65 130,90 Q70,135 10,120 Z" fill="#4d7a5e" opacity="0.62"/>
+      <path d="M50,20 Q95,70 110,145 Q55,90 50,20 Z" fill="#3f664d" opacity="0.58"/>
+      <circle cx="88" cy="92" r="28" fill="#e98aa3" opacity="0.74"/>
+      <circle cx="122" cy="72" r="24" fill="#d95d7a" opacity="0.7"/>
+      <circle cx="60" cy="62" r="19" fill="#8c82c9" opacity="0.68"/>
+      <circle cx="160" cy="48" r="16" fill="#6e94d4" opacity="0.7"/>
+      <circle cx="140" cy="118" r="12" fill="#d9a338" opacity="0.8"/>
+    </g>
+  </svg>
+
+  <!-- Contenido principal -->
+  <main class="page-wrapper">
+    <section class="invitation-card">
+      <div class="eyebrow">¡Estás invitado al cumpleaños de</div>
+      <h1 class="main-name">Yaricsa</h1>
+
+      <p class="invitation-phrase">
+        En este día tan especial te invito a acompañarme a celebrar mi cumpleaños.
+      </p>
+
+      <div class="floral-divider">
+        <span class="line"></span>
+        <span class="dot"></span>
+        <span class="line"></span>
+      </div>
+
+      <div class="event-info">
+        <div class="event-date">22 de enero</div>
+        <div class="event-time">Hora: 7:00 p. m.</div>
+        <div class="event-place">Lugar: Caserío El Tigre</div>
+      </div>
+
+      <!-- Formulario de Confirmación -->
+      <div class="rsvp-section">
+        <h2 class="rsvp-title">Confirma tu asistencia</h2>
+        <form id="rsvpForm" class="rsvp-form">
+          <div class="input-group">
+            <label for="nombre">Nombres y apellidos</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Ej: María Pérez" required />
+          </div>
+
+          <div class="input-group">
+            <label for="telefono">Teléfono (Opcional)</label>
+            <input type="tel" id="telefono" name="telefono" placeholder="Ej: 987 654 321" />
+          </div>
+
+          <div class="attendance-question">
+            <span class="attendance-label">¿Nos acompañarás?</span>
+            <div class="radio-buttons">
+              <label class="radio-pill yes">
+                <input type="radio" name="asistencia" value="Sí, asistiré" required />
+                <span>Sí, asistiré</span>
+              </label>
+              <label class="radio-pill no">
+                <input type="radio" name="asistencia" value="No, no asistiré" required />
+                <span>No, no asistiré</span>
+              </label>
+            </div>
+          </div>
+
+          <button type="submit" id="submitBtn" class="btn-submit">
+            Enviar confirmación
+          </button>
+
+          <div id="statusMessage" class="status-message"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // REEMPLAZA ESTA URL CON LA QUE OBTUVISTE DE TU NUEVO GOOGLE APPS SCRIPT
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzqvFi0tSMBKrSri8_ZvCylUSfEvphvTnkvQExGUAs72qFwEfOyzuvM7IM9z_rxJ33tvA/exec";
+
+    const form = document.getElementById("rsvpForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const statusMessage = document.getElementById("statusMessage");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const nombre = document.getElementById("nombre").value.trim();
+      const telefono = document.getElementById("telefono").value.trim() || "No especificado";
+      const asistenciaRadio = document.querySelector('input[name="asistencia"]:checked');
+
+      if (!nombre || !asistenciaRadio) return;
+
+      const payload = {
+        nombre: nombre,
+        telefono: telefono,
+        asistencia: asistenciaRadio.value
+      };
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Enviando...";
+      statusMessage.className = "status-message";
+      statusMessage.textContent = "";
+
+      try {
+        await fetch(GOOGLE_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(payload)
+        });
+
+        statusMessage.textContent = `¡Gracias, ${nombre}! Tu respuesta ("${payload.asistencia}") fue registrada con éxito.`;
+        statusMessage.classList.add("status-success");
+        form.reset();
+      } catch (error) {
+        statusMessage.textContent = "Ocurrió un error al enviar tu confirmación. Por favor, intenta de nuevo.";
+        statusMessage.classList.add("status-error");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Enviar confirmación";
+      }
+    });
+  </script>
+</body>
+</html>
