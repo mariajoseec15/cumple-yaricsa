@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mi Cumpleaños - Yari</title>
+  <!-- Tipografías idénticas al diseño -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Caveat:wght@600;700&family=Montserrat:wght@400;500;600&family=Patrick+Hand&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-paper: #fbf9f6;
+      --pink-main: #d85282;
+      --pink-soft: #e78fa9;
+      --text-dark: #222222;
+      --text-muted: #555555;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg-paper);
+      /* Textura suave tipo papel acuarela */
+      background-image: 
+        radial-gradient(rgba(0,0,0,0.025) 1px, transparent 0),
+        radial-gradient(rgba(216,82,130,0.03) 1px, transparent 0);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+      font-family: 'Patrick Hand', cursive;
+      color: var(--text-dark);
+    }
+
+    .invitation-layout {
+      display: flex;
+      min-height: 100vh;
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    /* COLUMNA IZQUIERDA: Flores en acuarela */
+    .flowers-side {
+      width: 38%;
+      min-height: 100vh;
+      background-image: url('flores.jpg');
+      background-size: cover;
+      background-position: left center;
+      background-repeat: no-repeat;
+      flex-shrink: 0;
+    }
+
+    /* COLUMNA DERECHA: Contenido + Formulario */
+    .content-side {
+      width: 62%;
+      padding: 40px 36px 60px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    /* Texto curvo "MI CUMPLEAÑOS" */
+    .curved-title {
+      width: 100%;
+      max-width: 320px;
+      height: 70px;
+      margin-bottom: -18px;
+    }
+
+    .curved-title text {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: 3px;
+      fill: var(--text-dark);
+    }
+
+    /* Nombre principal "Yari" */
+    .main-name {
+      font-family: 'Caveat', cursive;
+      font-size: 7.5rem;
+      font-weight: 700;
+      line-height: 0.9;
+      color: var(--pink-main);
+      margin-bottom: 18px;
+      transform: rotate(-3deg);
+    }
+
+    /* Párrafo de invitación */
+    .invite-phrase {
+      font-family: 'Patrick Hand', cursive;
+      font-size: 1.55rem;
+      line-height: 1.35;
+      color: var(--text-dark);
+      max-width: 380px;
+      margin-bottom: 22px;
+    }
+
+    /* Bloque 22 | 7:00 */
+    .date-time-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      margin-bottom: 14px;
+    }
+
+    .dt-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .dt-big {
+      font-family: 'Amatic SC', cursive;
+      font-size: 4.2rem;
+      font-weight: 700;
+      line-height: 0.95;
+      color: var(--pink-main);
+      letter-spacing: 2px;
+    }
+
+    .dt-small {
+      font-family: 'Amatic SC', cursive;
+      font-size: 2.3rem;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--pink-main);
+      letter-spacing: 2px;
+    }
+
+    .vertical-line {
+      width: 2px;
+      height: 82px;
+      background-color: var(--pink-soft);
+      border-radius: 2px;
+    }
+
+    /* Línea horizontal y Lugar */
+    .horizontal-line {
+      width: 100%;
+      max-width: 310px;
+      height: 2px;
+      background-color: var(--pink-soft);
+      margin: 6px 0 12px;
+      border-radius: 2px;
+    }
+
+    .venue-text {
+      font-family: 'Amatic SC', cursive;
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: var(--pink-main);
+      letter-spacing: 2px;
+      margin-bottom: 24px;
+    }
+
+    /* Título de confirmación */
+    .rsvp-lead {
+      font-family: 'Patrick Hand', cursive;
+      font-size: 1.5rem;
+      color: var(--text-dark);
+      margin-bottom: 14px;
+    }
+
+    /* Formulario integrado estilo botón rosado */
+    .rsvp-form {
+      width: 100%;
+      max-width: 370px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1.5px solid var(--pink-soft);
+      border-radius: 20px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 8px 24px rgba(216, 82, 130, 0.08);
+    }
+
+    .input-group {
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .input-group label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--pink-main);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid #e5ccd5;
+      border-radius: 10px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.95rem;
+      color: var(--text-dark);
+      background: #ffffff;
+      outline: none;
+    }
+
+    .input-group input:focus {
+      border-color: var(--pink-main);
+    }
+
+    .attendance-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 2px;
+    }
+
+    .radio-pill {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 8px;
+      border-radius: 12px;
+      border: 1.5px solid #e5ccd5;
+      background: #ffffff;
+      cursor: pointer;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      transition: all 0.2s ease;
+    }
+
+    .radio-pill input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .radio-pill:has(input:checked) {
+      background: var(--pink-soft);
+      border-color: var(--pink-main);
+      color: #ffffff;
+    }
+
+    .btn-submit {
+      margin-top: 6px;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 50px;
+      background-color: var(--pink-soft);
+      color: #ffffff;
+      font-family: 'Amatic SC', cursive;
+      font-size: 2.1rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn-submit:hover:not(:disabled) {
+      background-color: var(--pink-main);
+      transform: translateY(-1px);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    .status-message {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 10px;
+      border-radius: 10px;
+      display: none;
+    }
+
+    .status-success {
+      display: block;
+      background: rgba(77, 122, 94, 0.14);
+      color: #2f543d;
+      border: 1px solid #4d7a5e;
+    }
+
+    .status-error {
+      display: block;
+      background: rgba(216, 82, 130, 0.12);
+      color: #a12f58;
+      border: 1px solid var(--pink-main);
+    }
+
+    /* Adaptación para celulares */
+    @media (max-width: 720px) {
+      .invitation-layout {
+        flex-direction: row; /* Mantiene las flores al costado como en la invitación */
+      }
+      .flowers-side {
+        width: 28%;
+        min-height: 100%;
+      }
+      .content-side {
+        width: 72%;
+        padding: 32px 16px 48px;
+      }
+      .main-name {
+        font-size: 5.5rem;
+      }
+      .invite-phrase {
+        font-size: 1.25rem;
+      }
+      .dt-big {
+        font-size: 3.3rem;
+      }
+      .dt-small {
+        font-size: 1.85rem;
+      }
+      .vertical-line {
+        height: 66px;
+      }
+      .venue-text {
+        font-size: 2.2rem;
+      }
+      .rsvp-lead {
+        font-size: 1.25rem;
+      }
+      .attendance-options {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="invitation-layout">
+    <!-- Lado izquierdo con tu imagen recortada de las flores -->
+    <aside class="flowers-side" aria-hidden="true"></aside>
+
+    <!-- Lado derecho con el contenido y formulario -->
+    <section class="content-side">
+      <svg class="curved-title" viewBox="0 0 320 80">
+        <defs>
+          <path id="curvePath" d="M 30,68 Q 160,12 290,68" fill="transparent" />
+        </defs>
+        <text width="320">
+          <textPath href="#curvePath" startOffset="50%" text-anchor="middle">
+            MI CUMPLEAÑOS
+          </textPath>
+        </text>
+      </svg>
+
+      <h1 class="main-name">Yari</h1>
+
+      <p class="invite-phrase">
+        En este día tan especial te invito a acompañarme a celebrar mi cumpleaños
+      </p>
+
+      <div class="date-time-row">
+        <div class="dt-col">
+          <span class="dt-big">22</span>
+          <span class="dt-small">ENERO</span>
+        </div>
+        <div class="vertical-line"></div>
+        <div class="dt-col">
+          <span class="dt-big">7:00</span>
+          <span class="dt-small">P. M.</span>
+        </div>
+      </div>
+
+      <div class="horizontal-line"></div>
+      <div class="venue-text">CASERÍO EL TIGRE</div>
+
+      <div class="rsvp-lead">Confirma tu asistencia aquí</div>
+
+      <!-- Formulario integrado en lugar del botón -->
+      <form id="rsvpForm" class="rsvp-form">
+        <div class="input-group">
+          <label for="nombre">Nombres y apellidos</label>
+          <input type="text" id="nombre" name="nombre" placeholder="Ej: María Pérez" required />
+        </div>
+
+        <div class="input-group">
+          <label for="telefono">Teléfono (Opcional)</label>
+          <input type="tel" id="telefono" name="telefono" placeholder="Ej: 987 654 321" />
+        </div>
+
+        <div class="attendance-options">
+          <label class="radio-pill">
+            <input type="radio" name="asistencia" value="Sí, asistiré" required />
+            <span>Sí, asistiré</span>
+          </label>
+          <label class="radio-pill">
+            <input type="radio" name="asistencia" value="No, no asistiré" required />
+            <span>No, no asistiré</span>
+          </label>
+        </div>
+
+        <button type="submit" id="submitBtn" class="btn-submit">
+          ASISTENCIA
+        </button>
+
+        <div id="statusMessage" class="status-message"></div>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyX-xfP8ArRNBhy_bMDeWs2shBWTDHejZGiyTbzyxvZw7ibWpB-0SZhMoMXqFyp1DGd/exec";
+
+    const form = document.getElementById("rsvpForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const statusMessage = document.getElementById("statusMessage");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const nombre = document.getElementById("nombre").value.trim();
+      const telefono = document.getElementById("telefono").value.trim() || "No especificado";
+      const asistenciaRadio = document.querySelector('input[name="asistencia"]:checked');
+
+      if (!nombre || !asistenciaRadio) return;
+
+      const payload = {
+        nombre: nombre,
+        telefono: telefono,
+        asistencia: asistenciaRadio.value
+      };
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "ENVIANDO...";
+      statusMessage.className = "status-message";
+      statusMessage.textContent = "";
+
+      try {
+        await fetch(GOOGLE_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(payload)
+        });
+
+        statusMessage.textContent = `¡Gracias, ${nombre}! Tu respuesta ("${payload.asistencia}") quedó registrada.`;
+        statusMessage.classList.add("status-success");
+        form.reset();
+      } catch (error) {
+        statusMessage.textContent = "Ocurrió un error al enviar. Intenta nuevamente.";
+        statusMessage.classList.add("status-error");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "ASISTENCIA";
+      }
+    });
+  </script>
+</body>
+</html>
